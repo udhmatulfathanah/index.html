@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Untuk Kalian</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            opacity: 0;
+            transition: opacity 1.8s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            max-width: 900px;
+            text-align: center;
+            color: white;
+            animation: fadeUp 2s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -40%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 600;
+        }
+
+        .line {
+            width: 80px;
+            height: 1px;
+            background: white;
+            margin: 20px auto 30px;
+            opacity: .8;
+        }
+
+        .content p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            opacity: .8;
+            z-index: 999;
+        }
+
+        audio {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.7;
+            z-index: 9999;
+        }
+
+
+        @media(max-width:768px) {
+
+            .content h1 {
+                font-size: 2.8rem;
+            }
+
+            .content p {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+        }
+
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+        }
+
+        #playMusic {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: .3s;
+        }
+
+        #playMusic:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="startScreen">
+        <button id="playMusic">
+            🎵 Putar Kenangan
+        </button>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1>Tentang Perjalanan</h1>
+            <div class="line"></div>
+            <p>
+                Kita mungkin tidak berjalan di jalan yang sama,<br>
+                tetapi pernah tumbuh di waktu yang sama.
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1>Tentang Pertemanan</h1>
+            <div class="line"></div>
+
+            <p>
+                Tidak semua yang hadir selalu bersama,<br>
+                namun setiap yang pernah hadir meninggalkan cerita.
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1>Tentang Waktu</h1>
+            <div class="line"></div>
+
+            <p>
+                Waktu tidak pernah menunggu siapa pun,<br>
+                tetapi selalu memberi kesempatan untuk bertumbuh.
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1>Untuk Hari-Hari Itu</h1>
+            <div class="line"></div>
+
+            <p>
+                Suatu hari yang kita lupa harinya,<br>
+                lupa tanggalnya,<br>
+                bahkan tempatnya .<br><br>
+
+                Namun semoga kita tidak lupa,<br>
+                bahwa pernah ada masa ketika kita tumbuh bersama.
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1600">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1>Kita Tidak Sedang Berpisah</h1>
+            <div class="line"></div>
+
+            <p>
+                Kita hanya sedang melanjutkan perjalanan,<br>
+                dengan tujuan yang mungkin berbeda,<br>
+                tetapi dengan kenangan yang tetap sama.
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1>Sampai Jumpa</h1>
+            <div class="line"></div>
+
+            <p>
+                di versi terbaik kita.
+                <br><br>
+            </p>
+
+            <br>
+
+            <p style="font-size:0.9rem;opacity:.8;">
+                — Terima kasih untuk setiap tawa, cerita, dan perjalanan —
+            </p>
+
+        </div>
+    </div>
+
+
+    <div class="footer">
+        ✦ Untuk Semua Cerita yang Pernah Ada ✦
+    </div>
+
+    <script>
+
+        const slides = document.querySelectorAll(".slide");
+
+        let current = 0;
+
+        setInterval(() => {
+
+            slides[current].classList.remove("active");
+
+            current++;
+
+            if (current >= slides.length) {
+                current = 0;
+            }
+
+            slides[current].classList.add("active");
+
+        }, 6000);
+        document.getElementById("playMusic").onclick = function () {
+
+            document.getElementById("music").play();
+
+            document.getElementById("startScreen").style.display = "none";
+
+        }
+
+    </script>
+    <audio id="music" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+</body>
+
+</html>
